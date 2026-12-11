@@ -10,42 +10,42 @@ module timer(
 
     D_flip_flop t0 
     (
-        .D(load ? load_value[0] : ((!en || state == 6'd0) ? state[0] : ~state[0])),
+        .D(load ? (load_value > 6'd59) ? 1'b0 : load_value[0] : ((!en || state == 6'd0) ? state[0] : ~state[0])),
         .clk(clk), 
         .rst(rst), 
         .Q(state[0])
     );
 
     D_flip_flop t1 (
-        .D(load ? load_value[1] : ((!en || state == 6'd0) ? state[1] : (state[1] ^ ~state[0]))),
+        .D(load ? (load_value > 6'd59) ? 1'b0 : load_value[1] : ((!en || state == 6'd0) ? state[1] : (state[1] ^ ~state[0]))),
         .clk(clk), 
         .rst(rst), 
         .Q(state[1])
     );
 
     D_flip_flop t2 (
-        .D(load ? load_value[2] : ((!en || state == 6'd0) ? state[2] : (state[2] ^ (~state[0] & ~state[1])))),
+        .D(load ? (load_value > 6'd59) ? 1'b0 : load_value[2] : ((!en || state == 6'd0) ? state[2] : (state[2] ^ (~state[0] & ~state[1])))),
         .clk(clk), 
         .rst(rst), 
         .Q(state[2])
     );
 
     D_flip_flop t3 (
-        .D(load ? load_value[3] : ((!en || state == 6'd0) ? state[3] : (state[3] ^ (~state[0] & ~state[1] & ~state[2])))),
+        .D(load ? (load_value > 6'd59) ? 1'b0 : load_value[3] : ((!en || state == 6'd0) ? state[3] : (state[3] ^ (~state[0] & ~state[1] & ~state[2])))),
         .clk(clk), 
         .rst(rst), 
         .Q(state[3])
     );
 
     D_flip_flop t4 (
-        .D(load ? load_value[4] : ((!en || state == 6'd0) ? state[4] : (state[4] ^ (~state[0] & ~state[1] & ~state[2] & ~state[3])))),
+        .D(load ? (load_value > 6'd59) ? 1'b0 : load_value[4] : ((!en || state == 6'd0) ? state[4] : (state[4] ^ (~state[0] & ~state[1] & ~state[2] & ~state[3])))),
         .clk(clk), 
         .rst(rst), 
         .Q(state[4])
     );
 
     D_flip_flop t5 (
-        .D(load ? load_value[5] : ((!en || state == 6'd0) ? state[5] : (state[5] ^ (~state[0] & ~state[1] & ~state[2] & ~state[3] & ~state[4])))),
+        .D(load ? (load_value > 6'd59) ? 1'b0 : load_value[5] : ((!en || state == 6'd0) ? state[5] : (state[5] ^ (~state[0] & ~state[1] & ~state[2] & ~state[3] & ~state[4])))),
         .clk(clk), 
         .rst(rst), 
         .Q(state[5])

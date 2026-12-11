@@ -61,7 +61,7 @@ timer ta(
     .clk(clk_1Hz),
     .rst(btnC),
     .en(mode && run),
-    .load(mode && load),
+    .load(load),
     .load_value(load_value),
     .state(led[15:10])
 );
